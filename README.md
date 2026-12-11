@@ -14,7 +14,7 @@ Available samples link to their README. Planned samples link to their tracking i
 | [Authenticated Inertia](samples/authenticated-inertia/README.md) | Sign in and submit a CSRF-protected form in a browser | Node.js 24, Chromium via Playwright |
 | [Database application](samples/database/README.md) | Migrate and seed an order catalog, query related records, and commit or roll back a checkout | PostgreSQL 18, Docker for verification |
 | [Server-rendered HTML](samples/server-rendered-html/README.md) | Render a FreeMarker view, serve a static asset, and submit a form | None |
-| [Background jobs](https://github.com/acwilan/laravel4j-samples/issues/6) | Run a web process and worker, retry a failed job, and invoke a scheduled command | PostgreSQL 18 |
+| [Background jobs](samples/background-jobs/README.md) | Run a web process and worker, retry a failed job, and invoke a scheduled command | PostgreSQL 18, Docker for verification |
 | [Application services](https://github.com/acwilan/laravel4j-samples/issues/7) | Store a file, cache a result, and verify delivery with a local notification fake | None |
 | [AI agent and MCP](https://github.com/acwilan/laravel4j-samples/issues/8) | Run a deterministic conversation and invoke a tool with a local MCP client | None |
 | [Scoped API tokens](https://github.com/acwilan/laravel4j-samples/issues/9) | Issue, use, and revoke a token and verify denied requests | See the tracking issue as the storage setup is defined |
