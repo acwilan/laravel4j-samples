@@ -16,7 +16,7 @@ Available samples link to their README. Planned samples link to their tracking i
 | [Server-rendered HTML](samples/server-rendered-html/README.md) | Render a FreeMarker view, serve a static asset, and submit a form | None |
 | [Background jobs](samples/background-jobs/README.md) | Run a web process and worker, retry a failed job, and invoke a scheduled command | PostgreSQL 18, Docker for verification |
 | [Application services](samples/application-services/README.md) | Store a file, cache a result, and verify delivery with a local notification fake | None |
-| [AI agent and MCP](https://github.com/acwilan/laravel4j-samples/issues/8) | Run a deterministic conversation and invoke a tool with a local MCP client | None |
+| [AI agent and MCP](samples/ai-agent-mcp/README.md) | Run a deterministic conversation and invoke a tool with a local MCP client | None |
 | [Scoped API tokens](samples/scoped-api-tokens/README.md) | Issue, use, and revoke a bearer token on a scope-protected route | PostgreSQL 18, Docker for verification |
 
 ## Install the pinned framework preview
