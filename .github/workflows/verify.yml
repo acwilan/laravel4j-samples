@@ -1,0 +1,84 @@
+name: Verify
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    outputs:
+      revision: ${{ steps.pin.outputs.revision }}
+      has_samples: ${{ steps.samples.outputs.has_samples }}
+      matrix: ${{ steps.samples.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Read the exact framework revision
+        id: pin
+        run: |
+          revision=$(cat framework-commit.txt)
+          if [[ ! "$revision" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "framework-commit.txt must contain a full lowercase commit SHA" >&2
+            exit 1
+          fi
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+      - name: Discover samples
+        id: samples
+        run: python3 .github/scripts/sample-matrix.py >> "$GITHUB_OUTPUT"
+
+  framework:
+    needs: catalog
+    if: needs.catalog.outputs.has_samples == 'false'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          repository: acwilan/laravel4j
+          ref: ${{ needs.catalog.outputs.revision }}
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Verify preview installation
+        run: ./mvnw -B -ntp -Dmaven.repo.local="$RUNNER_TEMP/laravel4j-m2" install -DskipTests
+
+  samples:
+    needs: catalog
+    if: needs.catalog.outputs.has_samples == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.catalog.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          repository: acwilan/laravel4j
+          ref: ${{ needs.catalog.outputs.revision }}
+          path: .framework
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/setup-node@v5
+        if: matrix.node
+        with:
+          node-version: '24'
+      - name: Install pinned Laravel4j preview
+        working-directory: .framework
+        run: |
+          export MAVEN_OPTS="${MAVEN_OPTS:+$MAVEN_OPTS }-Dmaven.repo.local=$RUNNER_TEMP/laravel4j-m2"
+          echo "MAVEN_OPTS=$MAVEN_OPTS" >> "$GITHUB_ENV"
+          ./mvnw -B -ntp install -DskipTests
+      - name: Verify sample
+        working-directory: ${{ matrix.path }}
+        run: bash verify.sh
