@@ -6,12 +6,11 @@ the setup-first structure of the [Laravel starter kits guide](https://laravel.co
 
 ## Catalog
 
-The first applications are planned. Each link leads to the issue that tracks
-the sample. As samples land, their links will lead to the corresponding README.
+Available samples link to their README. Planned samples link to their tracking issue.
 
-| Planned sample | Workflow | Prerequisites in addition to Java 25 |
+| Sample | Workflow | Prerequisites in addition to Java 25 |
 | --- | --- | --- |
-| [JSON API](https://github.com/acwilan/laravel4j-samples/issues/2) | Create and retrieve a JSON resource and check a validation error | None |
+| [JSON API](samples/json-api/README.md) | Create and retrieve a JSON resource and check a validation error | None |
 | [Authenticated Inertia](https://github.com/acwilan/laravel4j-samples/issues/3) | Sign in and submit a CSRF-protected form in a browser | Node.js 24, Chromium via Playwright |
 | [Database application](https://github.com/acwilan/laravel4j-samples/issues/4) | Migrate and seed related records and verify transaction rollback | PostgreSQL 18 |
 | [Server-rendered HTML](https://github.com/acwilan/laravel4j-samples/issues/5) | Render a FreeMarker view, serve a static asset, and submit a form | None |
@@ -39,7 +38,7 @@ cd "$samples_dir"
 Use that shell for the sample's build and verification so its Maven wrapper
 uses the same local Maven repository. Verify runs on pull requests, pushes to
 `main`, and manual dispatches. With an empty catalog it checks the preview
-installation. Once applications land, each matrix job installs the exact
+installation. Each sample matrix job installs the exact
 framework commit and verifies one application with an isolated Maven repository.
 
 ## Add a sample
