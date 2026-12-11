@@ -12,7 +12,7 @@ Available samples link to their README. Planned samples link to their tracking i
 | --- | --- | --- |
 | [JSON API](samples/json-api/README.md) | Create and retrieve a JSON resource and check a validation error | None |
 | [Authenticated Inertia](samples/authenticated-inertia/README.md) | Sign in and submit a CSRF-protected form in a browser | Node.js 24, Chromium via Playwright |
-| [Database application](https://github.com/acwilan/laravel4j-samples/issues/4) | Migrate and seed related records and verify transaction rollback | PostgreSQL 18 |
+| [Database application](samples/database/README.md) | Migrate and seed an order catalog, query related records, and commit or roll back a checkout | PostgreSQL 18, Docker for verification |
 | [Server-rendered HTML](samples/server-rendered-html/README.md) | Render a FreeMarker view, serve a static asset, and submit a form | None |
 | [Background jobs](https://github.com/acwilan/laravel4j-samples/issues/6) | Run a web process and worker, retry a failed job, and invoke a scheduled command | PostgreSQL 18 |
 | [Application services](https://github.com/acwilan/laravel4j-samples/issues/7) | Store a file, cache a result, and verify delivery with a local notification fake | None |
