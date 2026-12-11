@@ -19,7 +19,6 @@ import java.util.Optional;
 
 public final class Main {
     private static final String ACCOUNT = "demo.account";
-    private static final String TITLE = "demo.title";
     private static final String DEMO_PASSWORD_HASH = PasswordHasher.hash("demo-password".toCharArray());
     private static final Map<String, Account> ACCOUNTS = Map.of(
             "editor@example.test", new Account("editor@example.test", true),
@@ -28,6 +27,7 @@ public final class Main {
     private final Inertia inertia;
     private final Validation validation;
     private final Authorization<Account, Ability> authorization = new Authorization<>();
+    private volatile ReadingList readingList = new ReadingList("");
 
     public static void main(String[] args) throws Exception {
         int port = Integer.parseInt(System.getenv().getOrDefault("HTTP_PORT", "8080"));
@@ -85,7 +85,7 @@ public final class Main {
         if (account.isEmpty()) {
             return inertia.redirect(request, "/sign-in");
         }
-        var list = readingList(request);
+        var list = readingList;
         return inertia.render(request, "ReadingList", Map.of(
                 "email", account.orElseThrow().email(),
                 "title", list.title(),
@@ -97,7 +97,7 @@ public final class Main {
         if (account.isEmpty()) {
             throw new HttpException(401, "Sign in required.");
         }
-        if (!authorization.allows(account, Ability.SAVE_TITLE, readingList(request))) {
+        if (!authorization.allows(account, Ability.SAVE_TITLE, readingList)) {
             throw new HttpException(403, "Only editors can save a title.");
         }
         var input = request.json(TitleInput.class);
@@ -105,16 +105,12 @@ public final class Main {
         if (!errors.isEmpty()) {
             return inertia.invalid(request, "/reading-list", errors);
         }
-        request.session().put(TITLE, input.title().strip());
+        readingList = new ReadingList(input.title().strip());
         return inertia.redirect(request, "/reading-list");
     }
 
     private static Optional<Account> currentAccount(Request request) {
         return request.existingSession().flatMap(session -> session.get(ACCOUNT, Account.class));
-    }
-
-    private static ReadingList readingList(Request request) {
-        return new ReadingList(request.session().get(TITLE, String.class).orElse(""));
     }
 
     private enum Ability { SAVE_TITLE }

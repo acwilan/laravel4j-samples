@@ -2,8 +2,8 @@
 
 Sign in to a React reading list, then submit an Inertia form protected by
 session authentication, an authorization policy, and a CSRF token. The demo
-accounts and saved title live in memory, and the title belongs to the current
-session. Signing out or restarting the app clears it.
+accounts and the shared title live in memory. The saved title is visible to
+both accounts until the app restarts.
 
 ## Prerequisites
 
@@ -37,8 +37,8 @@ to use a different port. The application listens on the loopback interface.
 3. Enter `The Left Hand of Darkness` and save. The page shows
    **Saved title: The Left Hand of Darkness**. Refresh to see the same title.
 4. Sign out and use `viewer@example.test` with the same demo password. The
-   viewer can open the page and sees **Only editors can save a title.** The
-   server enforces the same policy on the POST route.
+   viewer sees **Saved title: The Left Hand of Darkness** and **Only editors
+   can save a title.** The server enforces the same policy on the POST route.
 
 The React forms send Inertia's session token through `X-CSRF-Token`. Inertia
 middleware checks the token before a POST handler runs. The save handler
@@ -54,7 +54,7 @@ bash verify.sh
 
 Playwright starts and stops a separate app instance on port 18080, configurable
 with `PLAYWRIGHT_PORT`. Expect five Chromium tests to pass. They cover sign-in
-and a valid save, validation feedback, rejection of a missing CSRF token,
+and a valid save visible to both accounts, validation feedback, rejection of a missing CSRF token,
 server-side denial for a viewer with a valid token, and sign-out.
 
 ## Cleanup
