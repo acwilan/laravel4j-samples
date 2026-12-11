@@ -11,7 +11,7 @@ Available samples link to their README. Planned samples link to their tracking i
 | Sample | Workflow | Prerequisites in addition to Java 25 |
 | --- | --- | --- |
 | [JSON API](samples/json-api/README.md) | Create and retrieve a JSON resource and check a validation error | None |
-| [Authenticated Inertia](https://github.com/acwilan/laravel4j-samples/issues/3) | Sign in and submit a CSRF-protected form in a browser | Node.js 24, Chromium via Playwright |
+| [Authenticated Inertia](samples/authenticated-inertia/README.md) | Sign in and submit a CSRF-protected form in a browser | Node.js 24, Chromium via Playwright |
 | [Database application](https://github.com/acwilan/laravel4j-samples/issues/4) | Migrate and seed related records and verify transaction rollback | PostgreSQL 18 |
 | [Server-rendered HTML](https://github.com/acwilan/laravel4j-samples/issues/5) | Render a FreeMarker view, serve a static asset, and submit a form | None |
 | [Background jobs](https://github.com/acwilan/laravel4j-samples/issues/6) | Run a web process and worker, retry a failed job, and invoke a scheduled command | PostgreSQL 18 |
