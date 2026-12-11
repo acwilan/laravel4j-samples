@@ -1,0 +1,47 @@
+body {
+    background: #f3f6f4;
+    color: #17352a;
+    font: 1rem/1.5 system-ui, sans-serif;
+    padding: 2rem 1rem;
+}
+
+main {
+    background: white;
+    border: 1px solid #b6c9be;
+    border-radius: 0.75rem;
+    margin: auto;
+    max-width: 28rem;
+    padding: clamp(1rem, 5vw, 2rem);
+}
+
+h1 {
+    margin-top: 0;
+}
+
+form {
+    display: grid;
+    gap: 0.75rem;
+}
+
+input,
+button {
+    border: 1px solid #527363;
+    border-radius: 0.35rem;
+    font: inherit;
+    padding: 0.5rem 0.75rem;
+}
+
+button {
+    background: #205941;
+    color: white;
+    justify-self: start;
+}
+
+a {
+    color: #205941;
+}
+
+[role="alert"] {
+    color: #a12622;
+    margin: 0;
+}
