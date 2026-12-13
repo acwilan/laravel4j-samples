@@ -4,6 +4,12 @@ Each sample is an independent Java 25 application that demonstrates one
 [Laravel4j](https://github.com/acwilan/laravel4j) workflow. The catalog follows
 the setup-first structure of the [Laravel starter kits guide](https://laravel.com/docs/13.x/starter-kits).
 
+To create a new application instead of building these samples, install the
+`laravel4j` wrapper with `curl` or Homebrew and run `laravel4j new <app>`; see
+the [framework README](https://github.com/acwilan/laravel4j#generate-and-run-an-app).
+The samples here build the pinned `-SNAPSHOT` artifacts from source, as shown
+under [Install the pinned framework preview](#install-the-pinned-framework-preview).
+
 ## Catalog
 
 Available samples link to their README. Planned samples link to their tracking issue.
